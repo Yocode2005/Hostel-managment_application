@@ -4,12 +4,13 @@ import { useState } from "react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState(false);
 
   const hostels = ["Hostel F & G Block"];
 
   return (
     <nav className="fixed top-0 left-0 z-50 w-full h-16 bg-white border-b border-black/[0.08]">
-      <div className="max-w-[1200px] h-full mx-auto px-[46px] flex items-center justify-between relative">
+      <div className="max-w-[1200px] h-full mx-auto px-4 sm:px-6 lg:px-[46px] flex items-center justify-between relative">
 
         {/* Logo */}
         <div className="flex items-center gap-[10px] shrink-0">
@@ -45,8 +46,8 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Navigation Links */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-[35px]">
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 lg:gap-[35px]">
 
           <a
             href="#about"
@@ -102,9 +103,108 @@ export default function Navbar() {
           >
             Contact
           </a>
-
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileMenu(!mobileMenu)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenu}
+          className="md:hidden flex items-center justify-center w-9 h-9 text-[#0f172a]"
+        >
+          {mobileMenu ? (
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
       </div>
+
+      {/* Mobile Navigation */}
+      {mobileMenu && (
+        <div className="md:hidden absolute top-16 left-0 w-full bg-white border-b border-black/[0.08] shadow-md px-5 py-4 flex flex-col gap-4">
+
+          <a
+            href="#about"
+            onClick={() => setMobileMenu(false)}
+            className="text-[14px] font-medium text-[#374151] hover:text-[#f97316]"
+          >
+            About
+          </a>
+
+          {/* Mobile Hostels Dropdown */}
+          <div>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex items-center justify-between w-full text-[14px] font-medium text-[#374151] hover:text-[#f97316]"
+            >
+              Hostels
+
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`transition-transform duration-200 ${
+                  isOpen ? "rotate-180" : ""
+                }`}
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            {isOpen && (
+              <div className="mt-3 ml-3 flex flex-col gap-3">
+                {hostels.map((hostel) => (
+                  <a
+                    key={hostel}
+                    href="#hostels"
+                    onClick={() => {
+                      setIsOpen(false);
+                      setMobileMenu(false);
+                    }}
+                    className="text-[13px] text-[#6b7280] hover:text-[#f97316]"
+                  >
+                    {hostel}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <a
+            href="#contact"
+            onClick={() => setMobileMenu(false)}
+            className="text-[14px] font-medium text-[#374151] hover:text-[#f97316]"
+          >
+            Contact
+          </a>
+        </div>
+      )}
     </nav>
   );
 }

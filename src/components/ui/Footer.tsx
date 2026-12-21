@@ -1,12 +1,12 @@
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0f172a] p-[46.656px]">
-      <div className="max-w-[1100px] w-full mx-auto flex items-center justify-between">
+    <footer className="w-full bg-[#0f172a] px-4 py-8 sm:px-6 sm:py-10 lg:p-[46.656px]">
+      <div className="max-w-[1100px] w-full mx-auto flex flex-col items-center gap-5 sm:flex-row sm:justify-between sm:gap-4">
 
         {/* Logo and Portal Name */}
         <div className="flex items-center gap-[10px]">
 
-          <div className="w-8 h-8 rounded-[8px] bg-[#f97316] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-[8px] bg-[#f97316] flex items-center justify-center shrink-0">
             <svg
               width="18"
               height="18"
@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <p className="text-[12.48px] font-normal leading-[18.72px] text-white/35 whitespace-nowrap">
+        <p className="text-[12.48px] font-normal leading-[18.72px] text-white/35 text-center">
           © 2024 NIT Jamshedpur. All rights reserved.
         </p>
 
