@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
+import Link from "next/link";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -49,12 +49,12 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 lg:gap-[35px]">
 
-          <a
-            href="#about"
+          <Link
+            href="/about"
             className="text-[14px] font-medium leading-[21px] text-[#374151] hover:text-[#f97316] transition-colors"
           >
             About
-          </a>
+          </Link>
 
           {/* Hostels Dropdown */}
           <div className="relative">
@@ -84,25 +84,25 @@ export default function Navbar() {
             {isOpen && (
               <div className="absolute top-full left-0 mt-3 min-w-[190px] rounded-lg border border-black/[0.08] bg-white py-2 shadow-lg">
                 {hostels.map((hostel) => (
-                  <a
+                  <Link
                     key={hostel}
-                    href="#hostels"
+                    href="/hostels"
                     onClick={() => setIsOpen(false)}
                     className="block px-4 py-2 text-[14px] font-medium text-[#374151] hover:bg-gray-50 hover:text-[#f97316] transition-colors"
                   >
                     {hostel}
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="text-[14px] font-medium leading-[21px] text-[#374151] hover:text-[#f97316] transition-colors"
           >
             Contact
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -144,13 +144,13 @@ export default function Navbar() {
       {mobileMenu && (
         <div className="md:hidden absolute top-16 left-0 w-full bg-white border-b border-black/[0.08] shadow-md px-5 py-4 flex flex-col gap-4">
 
-          <a
-            href="#about"
+          <Link
+            href="/about"
             onClick={() => setMobileMenu(false)}
             className="text-[14px] font-medium text-[#374151] hover:text-[#f97316]"
           >
             About
-          </a>
+          </Link>
 
           {/* Mobile Hostels Dropdown */}
           <div>
@@ -180,9 +180,9 @@ export default function Navbar() {
             {isOpen && (
               <div className="mt-3 ml-3 flex flex-col gap-3">
                 {hostels.map((hostel) => (
-                  <a
+                  <Link
                     key={hostel}
-                    href="#hostels"
+                    href="/hostels"
                     onClick={() => {
                       setIsOpen(false);
                       setMobileMenu(false);
@@ -190,19 +190,19 @@ export default function Navbar() {
                     className="text-[13px] text-[#6b7280] hover:text-[#f97316]"
                   >
                     {hostel}
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             onClick={() => setMobileMenu(false)}
             className="text-[14px] font-medium text-[#374151] hover:text-[#f97316]"
           >
             Contact
-          </a>
+          </Link>
         </div>
       )}
     </nav>
