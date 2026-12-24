@@ -1,60 +1,124 @@
 import mongoose, { Schema, Document } from "mongoose";
 
-// Define the Student interface extending Document
-export interface Student extends Document {
+export interface IUser extends Document {
   name: string;
+  mobileNumber: string;
+  password: string;
+  role: "student" | "warden" | "staff";
+}
+
+const UserSchema = new Schema<IUser>(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    mobileNumber: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
+    password: {
+      type: String,
+      required: true,
+      minlength: 8,
+      select: false,
+    },
+
+    role: {
+      type: String,
+      enum: ["student", "warden", "staff"],
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+    discriminatorKey: "role",
+  },
+);
+export const UserModel =
+  mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
+
+interface IStudent extends IUser {
   email: string;
-  RegistrationNumber: string;
-  Branch: string;
-  HostelBlock: string;
-  RoomNumber: string;
-  MobileNumber: string;
-  password: string;
+  registrationNumber: string;
+  branch: string;
+  hostelBlock: string;
+  roomNumber: string;
 }
-// Define the Student schema
-const StudentSchema: Schema<Student> = new Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  RegistrationNumber: { type: String, required: true, unique: true },
-  Branch: { type: String, required: true },
-  HostelBlock: { type: String, required: true },
-  RoomNumber: { type: String, required: true },
-  MobileNumber: { type: String, required: true, unique: true },
-  password: { type: String, required: true, minlength: 6 },
+
+const StudentSchema = new Schema<IStudent>({
+  email: {
+    type: String,
+    required: true,
+    lowercase: true,
+  },
+
+  registrationNumber: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+
+  branch: {
+    type: String,
+    required: true,
+  },
+
+  hostelBlock: {
+    type: String,
+    required: true,
+  },
+
+  roomNumber: {
+    type: String,
+    required: true,
+  },
 });
 
-// similary for Warden
-export interface Warden extends Document {
-  name: string;
+export const StudentModel = UserModel.discriminator<IStudent>(
+  "Student",
+  StudentSchema,
+);
+
+interface IWarden extends IUser {
   email: string;
-  AssignedHostel: string;
-  MobileNumber: string;
-  password: string;
+  assignedHostel: string;
 }
 
-const WardenSchema: Schema<Warden> = new Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  AssignedHostel: { type: String, required: true },
-  MobileNumber: { type: String, required: true, unique: true },
-  password: { type: String, required: true, minlength: 6 },
+const WardenSchema = new Schema<IWarden>({
+  email: {
+    type: String,
+    required: true,
+    lowercase: true,
+  },
+
+  assignedHostel: {
+    type: String,
+    required: true,
+  },
 });
 
-// similary for HostelStaff
-export interface HostelStaff extends Document {
-  name: string;
-  MobileNumber: string;
-  Category: string;
-  password: string;
+export const WardenModel = UserModel.discriminator<IWarden>(
+  "Warden",
+  WardenSchema,
+);
+
+interface IStaff extends IUser {
+  category: string;
 }
 
-const HostelStaffSchema: Schema<HostelStaff> = new Schema({
-  name: { type: String, required: true },
-  MobileNumber: { type: String, required: true, unique: true },
-  Category: { type: String, required: true },
-  password: { type: String, required: true, minlength: 6 },
+const StaffSchema = new Schema<IStaff>({
+  category: {
+    type: String,
+    required: true,
+  },
 });
 
-export const StudentModel = mongoose.model<Student>("Student", StudentSchema);
-export const WardenModel = mongoose.model<Warden>("Warden", WardenSchema);
-export const HostelStaffModel = mongoose.model<HostelStaff>("HostelStaff", HostelStaffSchema);
+export const HostelStaffModel = UserModel.discriminator<IStaff>(
+  "Staff",
+  StaffSchema,
+);
