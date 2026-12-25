@@ -66,6 +66,11 @@ const UserSchema = new Schema<IUser>(
       type: Date,
       select: false,
     },
+    // Refresh Token
+refreshTokenHash: {
+  type: String,
+  select: false,
+},
   },
   {
     timestamps: true,
@@ -83,6 +88,7 @@ const StudentSchema = new Schema<IStudent>({
     type: String,
     required: true,
     lowercase: true,
+    unique: true,
   },
 
   registrationNumber: {
@@ -104,6 +110,7 @@ const StudentSchema = new Schema<IStudent>({
   roomNumber: {
     type: String,
     required: true,
+    unique: true,
   },
 });
 
@@ -120,11 +127,13 @@ const WardenSchema = new Schema<IWarden>({
     type: String,
     required: true,
     lowercase: true,
+    unique: true,
   },
 
   assignedHostel: {
     type: String,
     required: true,
+    unique: true,
   },
 });
 
