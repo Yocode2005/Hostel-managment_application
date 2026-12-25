@@ -29,3 +29,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
+// import type { Metadata } from "next";
+// import { Inter } from "next/font/google";
+
+// const inter = Inter({ subsets:["latin"] });
+
+// export const metadata: Metadata = { title:"NIT Jamshedpur Hostel Portal" };
+
+// export default function RootLayout({ children }: { children: React.ReactNode }) {
+//   return (
+//     <html lang="en">
+//       <body className={inter.className}>
+//         <style>{`@layer base{*{box-sizing:border-box;margin:0;padding:0;} body{line-height:1.5;} button{font-family:inherit;}}`}</style>
+//         {children}
+//       </body>
+//     </html>
+//   );
+// }
+
