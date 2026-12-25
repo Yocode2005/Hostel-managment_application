@@ -42,3 +42,26 @@ export default function Footer() {
     </footer>
   );
 }
+
+// "use client";
+// import { P } from "@/components/ui/Navbar";
+// export default function Footer() {
+//   return (
+//       <footer style={{ background:P.ink, padding:"clamp(32px,4vw,48px) clamp(16px,4vw,52px)" }}>
+//         <div style={{ maxWidth:1100, margin:"0 auto", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16 }}>
+//           <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+//             <div style={{ width:32, height:32, borderRadius:8, background:P.orange, display:"flex", alignItems:"center", justifyContent:"center" }}>
+//               <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+//                 <rect x="3" y="3" width="6" height="6" rx="1.5" fill="white"/>
+//                 <rect x="11" y="3" width="6" height="6" rx="1.5" fill="white" opacity="0.6"/>
+//                 <rect x="3" y="11" width="6" height="6" rx="1.5" fill="white" opacity="0.6"/>
+//                 <rect x="11" y="11" width="6" height="6" rx="1.5" fill="white" opacity="0.3"/>
+//               </svg>
+//             </div>
+//             <span style={{ fontWeight:600, fontSize:"0.9rem", color:"rgba(255,255,255,0.85)" }}>NIT Jamshedpur Hostel Portal</span>
+//           </div>
+//           <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.35)", margin:0 }}>© 2024 NIT Jamshedpur. All rights reserved.</p>
+//         </div>
+//       </footer>
+//   );
+// }
