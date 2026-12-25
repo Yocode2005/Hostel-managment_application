@@ -40,3 +40,22 @@ export interface IWarden extends IUser {
 export interface IStaff extends IUser {
   category: string;
 }
+
+// JWT Payload Interface
+export interface IJWTPayload {
+  userId: string;
+  role: "student" | "warden" | "staff";
+}
+
+// Authentication Token Interface
+export interface IAuthToken {
+  accessToken: string;
+  refreshToken: string;
+}
+
+// Token Verification Response
+export interface ITokenVerification {
+  valid: boolean;
+  payload?: IJWTPayload;
+  error?: string;
+}
