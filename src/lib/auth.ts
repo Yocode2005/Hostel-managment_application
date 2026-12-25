@@ -8,7 +8,7 @@ export function generateToken(payload: IJWTPayload): string {
   const secret = process.env.JWT_SECRET;
 
   if (!secret) {
-    throw new Error("JWT_SECRET is not defined");
+    throw new Error("JWT_SECRET is not defined in the environment variables.");
   }
 
   return jwt.sign(payload, secret, {
@@ -17,15 +17,12 @@ export function generateToken(payload: IJWTPayload): string {
 }
 
 //Verify JWT Token
-
-
 export function verifyToken(token: string): IJWTPayload | null {
   const secret = process.env.JWT_SECRET;
 
   if (!secret) {
-    throw new Error("JWT_SECRET is not defined");
+    throw new Error("JWT_SECRET is not defined in the environment variables.");
   }
-
   try {
     const decoded = jwt.verify(token, secret);
 
@@ -47,7 +44,6 @@ export function verifyToken(token: string): IJWTPayload | null {
 }
 
 //Hash Password
-
 export async function hashPassword(password: string): Promise<string> {
   const salt = await bcrypt.genSalt(12);
 
@@ -62,9 +58,7 @@ export async function comparePassword(
   return await bcrypt.compare(password, hashedPassword);
 }
 
-
 //Check User Role
-
 export function hasRole(
   user: IJWTPayload,
   allowedRoles: IJWTPayload["role"][]
@@ -74,22 +68,16 @@ export function hasRole(
 
 
 //Check Student
-
 export function isStudent(user: IJWTPayload): boolean {
   return user.role === "student";
 }
 
-// ==========================================
-// 7. Check Warden
-// ==========================================
-
+//Check Warden
 export function isWarden(user: IJWTPayload): boolean {
   return user.role === "warden";
 }
 
-// ==========================================
-// 8. Check Staff
-// ==========================================
+//Check Staff
 
 export function isStaff(user: IJWTPayload): boolean {
   return user.role === "staff";
