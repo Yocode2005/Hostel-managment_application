@@ -1,12 +1,8 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
-export interface IUser extends Document {
-  name: string;
-  mobileNumber: string;
-  password: string;
-  role: "student" | "warden" | "staff";
-}
+import { IUser, IStudent, IWarden, IStaff } from "@/types";
 
+// Base User Schema
 const UserSchema = new Schema<IUser>(
   {
     name: {
@@ -33,23 +29,55 @@ const UserSchema = new Schema<IUser>(
       enum: ["student", "warden", "staff"],
       required: true,
     },
+    // Account Management
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+
+    lastLogin: {
+      type: Date,
+      default: null,
+    },
+
+    // Password Reset
+    resetPasswordToken: {
+      type: String,
+      select: false,
+    },
+
+    resetPasswordExpires: {
+      type: Date,
+      select: false,
+    },
+
+    // OTP Authentication
+    otpHash: {
+      type: String,
+      select: false,
+    },
+
+    otpExpiresAt: {
+      type: Date,
+      select: false,
+    },
   },
   {
     timestamps: true,
     discriminatorKey: "role",
   },
 );
+
+// Base User Model
 export const UserModel =
   mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
 
-interface IStudent extends IUser {
-  email: string;
-  registrationNumber: string;
-  branch: string;
-  hostelBlock: string;
-  roomNumber: string;
-}
-
+// Student Schema
 const StudentSchema = new Schema<IStudent>({
   email: {
     type: String,
@@ -79,16 +107,14 @@ const StudentSchema = new Schema<IStudent>({
   },
 });
 
+// Student Model
 export const StudentModel = UserModel.discriminator<IStudent>(
   "Student",
   StudentSchema,
+  "student",
 );
 
-interface IWarden extends IUser {
-  email: string;
-  assignedHostel: string;
-}
-
+// Warden Schema
 const WardenSchema = new Schema<IWarden>({
   email: {
     type: String,
@@ -102,15 +128,14 @@ const WardenSchema = new Schema<IWarden>({
   },
 });
 
+// Warden Model
 export const WardenModel = UserModel.discriminator<IWarden>(
   "Warden",
   WardenSchema,
+  "warden",
 );
 
-interface IStaff extends IUser {
-  category: string;
-}
-
+// Staff Schema
 const StaffSchema = new Schema<IStaff>({
   category: {
     type: String,
@@ -118,7 +143,9 @@ const StaffSchema = new Schema<IStaff>({
   },
 });
 
+// Staff Model
 export const HostelStaffModel = UserModel.discriminator<IStaff>(
   "Staff",
   StaffSchema,
+  "staff",
 );
