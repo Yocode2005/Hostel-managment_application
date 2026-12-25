@@ -19,6 +19,9 @@ export interface IUser extends Document {
   // OTP Authentication
   otpHash?: string;
   otpExpiresAt?: Date;
+
+  // Refresh Token
+refreshTokenHash?: string;
 }
 
 // Student Interface
